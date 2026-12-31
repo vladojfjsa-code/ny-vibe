@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>NY2027</title>
+</head>
+<body style="background:#000;color:#0ff;text-align:center;padding:50px;font-family:monospace">
+<h1>ДЕКОДИРУЙ ВАЙБ</h1>
+<p>Введи код:</p>
+<input id="code" placeholder="код">
+<button onclick="check()">АКТИВИРОВАТЬ</button>
+<p id="msg"></p>
+<script>
+function check(){
+  if(document.getElementById('code').value.toUpperCase()==='NY2027'){
+    document.getElementById('msg').innerHTML='С Новым годом, красотка! ✨<br>Твой вайб-код активирован.';
+  } else {
+    document.getElementById('msg').innerHTML='❌ Неверный код. Подсказка: Новый год + 2027';
+  }
+}
+</script>
+</body>
+</html>
