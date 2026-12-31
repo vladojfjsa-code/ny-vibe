@@ -2,22 +2,137 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>NY2027</title>
-</head>
-<body style="background:#000;color:#0ff;text-align:center;padding:50px;font-family:monospace">
-<h1>ДЕКОДИРУЙ ВАЙБ</h1>
-<p>Введи код:</p>
-<input id="code" placeholder="код">
-<button onclick="check()">АКТИВИРОВАТЬ</button>
-<p id="msg"></p>
-<script>
-function check(){
-  if(document.getElementById('code').value.toUpperCase()==='NY2027'){
-    document.getElementById('msg').innerHTML='С Новым годом, красотка! ✨<br>Твой вайб-код активирован.';
-  } else {
-    document.getElementById('msg').innerHTML='❌ Неверный код. Подсказка: Новый год + 2027';
+<title>VIBE CODE // NY2027</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 20% 20%, #1a0033, #000010 60%);
+    font-family: 'Courier New', monospace;
+    color: #e0f7ff;
+    overflow: hidden;
   }
-}
+  .screen {
+    width: min(92vw, 560px);
+    padding: 32px 28px;
+    border: 2px solid #00f0ff;
+    border-radius: 18px;
+    background: rgba(5, 5, 25, 0.85);
+    box-shadow: 0 0 25px #00f0ff55, inset 0 0 30px #ff00ff22;
+    text-align: center;
+    position: relative;
+  }
+  .screen::before {
+    content: "VIBE_OS v2.7";
+    position: absolute;
+    top: 8px;
+    left: 14px;
+    font-size: 11px;
+    color: #ff4fd8;
+    letter-spacing: 2px;
+    opacity: 0.7;
+  }
+  h1 {
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: #00f0ff;
+    text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff88;
+    margin: 18px 0 8px;
+  }
+  .sub {
+    font-size: 13px;
+    color: #9be7ff;
+    opacity: 0.8;
+    margin-bottom: 22px;
+  }
+  input {
+    width: 80%;
+    padding: 12px 14px;
+    background: #02021a;
+    border: 1px solid #ff4fd8;
+    border-radius: 10px;
+    color: #e0f7ff;
+    font-family: inherit;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 2px;
+    outline: none;
+    box-shadow: 0 0 12px #ff4fd855;
+  }
+  input::placeholder { color: #5a5a8a; }
+  button {
+    margin-top: 16px;
+    padding: 12px 26px;
+    background: linear-gradient(90deg, #00f0ff, #ff4fd8);
+    border: none;
+    border-radius: 10px;
+    color: #050515;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 15px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 18px #00f0ff88;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 28px #ff4fd8cc;
+  }
+  #message {
+    margin-top: 24px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #fff;
+    text-shadow: 0 0 8px #00f0ffaa;
+    min-height: 80px;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+  #message.show { opacity: 1; }
+  .glow {
+    animation: pulse 2s infinite alternate;
+  }
+  @keyframes pulse {
+    from { text-shadow: 0 0 8px #00f0ff, 0 0 16px #00f0ff55; }
+    to   { text-shadow: 0 0 18px #ff4fd8, 0 0 36px #ff4fd888; }
+  }
+</style>
+</head>
+<body>
+  <div class="screen">
+    <h1 class="glow">ДЕКОДИРУЙ ВАЙБ</h1>
+    <div class="sub">Введи код доступа, чтобы активировать NY2027</div>
+    <input id="codeInput" type="text" placeholder="ВВЕДИ КОД" autocomplete="off">
+    <br>
+    <button onclick="decode()">АКТИВИРОВАТЬ</button>
+    <div id="message"></div>
+  </div>
+
+<script>
+  const SECRET_CODE = "NY2027";
+  const GREETING = "С Новым годом, красотка! ✨<br><br>Твой вайб-код активирован:<br>100% неона, 100% уюта, 0% драмы.<br><br>Пусть этот год компилируется без ошибок, а ты сияешь ярче любого интерфейса. 💜";
+
+  function decode() {
+    const input = document.getElementById("codeInput").value.trim().toUpperCase();
+    const msg = document.getElementById("message");
+
+    if (input === SECRET_CODE) {
+      msg.innerHTML = GREETING;
+      msg.classList.add("show");
+      document.body.style.background = "radial-gradient(circle at 50% 50%, #330066, #000010 70%)";
+    } else {
+      msg.innerHTML = "❌ КОД НЕ РАСПОЗНАН<br>Попробуй ещё раз: подсказка — Новый год + 2027";
+      msg.classList.add("show");
+    }
+  }
+
+  document.getElementById("codeInput").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") decode();
+  });
 </script>
 </body>
 </html>
